@@ -1,0 +1,126 @@
+name: Build APK
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Rebuild the project folders (old leftovers are deleted)
+        run: |
+            set -e
+            rm -rf app
+            mkdir -p app/src/main
+            # only BlockWorld files are moved: app__src__main__X -> app/src/main/X
+            for f in $(find . -maxdepth 1 -type f \( -name 'app__src__main__java__com__blockworld__game__*' -o -name 'app__src__main__res__*' -o -name 'app__src__main__assets__*' -o -name 'app__src__main__AndroidManifest.xml' -o -name 'app__basira.jks' \)); do
+              f="${f#./}"
+              d="$(echo "$f" | sed 's#__#/#g')"
+              mkdir -p "$(dirname "$d")"
+              cp "$f" "$d"
+            done
+            # the four Gradle files are written here so no old copy can interfere
+            cat > app/build.gradle.kts <<'EOF'
+            plugins {
+                id("com.android.application")
+                id("org.jetbrains.kotlin.android")
+            }
+
+            android {
+                namespace = "com.blockworld.game"
+                compileSdk = 34
+
+                defaultConfig {
+                    applicationId = "com.blockworld.game"
+                    minSdk = 26
+                    targetSdk = 34
+                    versionCode = 4
+                    versionName = "0.3.1"
+                }
+
+                // Fixed key so every build can be installed over the previous one (personal sideloading only).
+                signingConfigs {
+                    create("game") {
+                        storeFile = file("basira.jks")
+                        storeType = "pkcs12"
+                        storePassword = "basira-sideload"
+                        keyAlias = "basira"
+                        keyPassword = "basira-sideload"
+                    }
+                }
+
+                buildTypes {
+                    release {
+                        isMinifyEnabled = false
+                        signingConfig = signingConfigs.getByName("game")
+                    }
+                    debug {
+                        signingConfig = signingConfigs.getByName("game")
+                    }
+                }
+                lint {
+                    checkReleaseBuilds = false
+                    abortOnError = false
+                }
+                compileOptions {
+                    sourceCompatibility = JavaVersion.VERSION_17
+                    targetCompatibility = JavaVersion.VERSION_17
+                }
+                kotlinOptions {
+                    jvmTarget = "17"
+                }
+            }
+            EOF
+            cat > build.gradle.kts <<'EOF'
+            plugins {
+                id("com.android.application") version "8.5.2" apply false
+                id("org.jetbrains.kotlin.android") version "1.9.24" apply false
+            }
+            EOF
+            cat > settings.gradle.kts <<'EOF'
+            pluginManagement {
+                repositories {
+                    google()
+                    mavenCentral()
+                    gradlePluginPortal()
+                }
+            }
+            dependencyResolutionManagement {
+                repositoriesMode.set(RepositoriesMode.FAIL_ON_PROJECT_REPOS)
+                repositories {
+                    google()
+                    mavenCentral()
+                }
+            }
+            rootProject.name = "BlockWorld"
+            include(":app")
+            EOF
+            cat > gradle.properties <<'EOF'
+            org.gradle.jvmargs=-Xmx2g -Dfile.encoding=UTF-8
+            android.useAndroidX=true
+            android.nonTransitiveRClass=true
+            kotlin.code.style=official
+            EOF
+            echo "--- project files ---"
+            find app -type f | sort
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.7'
+
+      - name: Build release APK
+        run: gradle assembleRelease --no-daemon
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: BlockWorld-apk
+          path: app/build/outputs/apk/release/*.apk
+          
