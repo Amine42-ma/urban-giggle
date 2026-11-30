@@ -12,16 +12,28 @@ jobs:
 
       - name: Rebuild the project (only BlockWorld files, nothing old)
         run: |
-            set -e
-            rm -rf app
+            OLD="$RUNNER_TEMP/oldapp"
+            [ -d app ] && mv app "$OLD" || mkdir -p "$OLD"
             mkdir -p app/src/main/java/com/blockworld/game app/src/main/assets
-            # 1) code, atlas and key: copied by exact name from the flat files
-            for f in app__src__main__java__com__blockworld__game__Atlas.kt app__src__main__java__com__blockworld__game__Blocks.kt app__src__main__java__com__blockworld__game__Creatures.kt app__src__main__java__com__blockworld__game__Frustum.kt app__src__main__java__com__blockworld__game__GameRenderer.kt app__src__main__java__com__blockworld__game__GameView.kt app__src__main__java__com__blockworld__game__Hud.kt app__src__main__java__com__blockworld__game__Lighting.kt app__src__main__java__com__blockworld__game__MainActivity.kt app__src__main__java__com__blockworld__game__Mesher.kt app__src__main__java__com__blockworld__game__Particles.kt app__src__main__java__com__blockworld__game__Player.kt app__src__main__java__com__blockworld__game__SaveManager.kt app__src__main__java__com__blockworld__game__Sfx.kt app__src__main__java__com__blockworld__game__Shaders.kt app__src__main__java__com__blockworld__game__Sky.kt app__src__main__java__com__blockworld__game__Util.kt app__src__main__java__com__blockworld__game__World.kt; do
-              cp "$f" "app/src/main/java/com/blockworld/game/${f#app__src__main__java__com__blockworld__game__}"
+            missing=0
+            # find one file: the flat name in the repo root first, then a real folder copy with "blockworld" in its path
+            pick() {
+              if [ -f "$1" ]; then echo "$1"; return; fi
+              find . "$OLD" -path ./.git -prune -o -path '*blockworld*' -name "$2" -type f -print -quit
+            }
+            # 1) the 18 code files
+            for n in Atlas.kt Blocks.kt Creatures.kt Frustum.kt GameRenderer.kt GameView.kt Hud.kt Lighting.kt MainActivity.kt Mesher.kt Particles.kt Player.kt SaveManager.kt Sfx.kt Shaders.kt Sky.kt Util.kt World.kt; do
+              src="$(pick "app__src__main__java__com__blockworld__game__$n" "$n")"
+              if [ -z "$src" ]; then echo "MISSING FILE: app__src__main__java__com__blockworld__game__$n"; missing=1; else cp "$src" "app/src/main/java/com/blockworld/game/$n"; fi
             done
-            cp app__src__main__assets__atlas.png app/src/main/assets/atlas.png
-            cp app__basira.jks app/basira.jks
-            # 2) everything else is written here so no old copy can interfere
+            # 2) atlas and signing key
+            src="$(pick app__src__main__assets__atlas.png atlas.png)"
+            if [ -z "$src" ]; then echo "MISSING FILE: app__src__main__assets__atlas.png"; missing=1; else cp "$src" app/src/main/assets/atlas.png; fi
+            src="$(pick app__basira.jks basira.jks)"
+            if [ -z "$src" ]; then src="$(find . "$OLD" -name basira.jks -type f -print -quit)"; fi
+            if [ -z "$src" ]; then echo "MISSING FILE: app__basira.jks"; missing=1; else cp "$src" app/basira.jks; fi
+            if [ "$missing" = 1 ]; then echo "Upload the missing files listed above to the repo, then run again."; exit 1; fi
+            # 3) everything else is written here so no old copy can interfere
             mkdir -p $(dirname app/build.gradle.kts)
             cat > app/build.gradle.kts <<'EOF'
             plugins {
