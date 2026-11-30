@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Basira</string>
+    <string name="lang_name_ar" translatable="false">العربية</string>
+    <string name="lang_name_fr" translatable="false">Français</string>
+    <string name="lang_prompt">Choose the language. For Arabic, press the top button. For French, press the bottom button.</string>
+
+    <string name="btn_assistant">Voice assistant</string>
+    <string name="btn_describe">Describe what is in front of me</string>
+    <string name="btn_settings">Language</string>
+    <string name="btn_capture">Capture and describe</string>
+    <string name="btn_repeat">Repeat</string>
+    <string name="btn_talk">Tap and speak</string>
+    <string name="btn_walk">Walk mode</string>
+    <string name="btn_pause">Pause</string>
+    <string name="btn_resume">Resume</string>
+    <string name="btn_where">Where am I</string>
+    <string name="main_welcome">Basira. Four buttons. The first opens the voice assistant. The second describes what is in front of the camera. The third is walk mode. The last one changes the language.</string>
+
+    <string name="assistant_ready">I am listening. Say for example: open WhatsApp, search for Victor Hugo, where am I, or take me to the station.</string>
+    <string name="assistant_listening">Listening…</string>
+    <string name="assistant_tap">Tap anywhere on the screen, then speak.</string>
+    <string name="assistant_help">You can say: open, followed by an app name. Search, followed by your question. Where am I. Take me to, followed by a place. Walk mode. Describe, to hear what is in front of the camera. Language. Repeat. Or back.</string>
+    <string name="assistant_not_understood">Sorry, I did not understand.</string>
+    <string name="assistant_not_heard">I did not hear anything.</string>
+    <string name="assistant_opening">Opening %1$s</string>
+    <string name="assistant_not_found">I could not find an app called %1$s.</string>
+    <string name="assistant_need_mic">I need microphone permission to listen to you.</string>
+    <string name="assistant_unavailable">Speech recognition is not available on this phone.</string>
+    <string name="assistant_back">Going back.</string>
+
+    <string name="describe_ready">Camera ready. Point the phone forward, then tap the capture button or press a volume key.</string>
+    <string name="describe_analyzing">Analyzing, please wait.</string>
+    <string name="describe_need_camera">I need camera permission to describe what is in front of you.</string>
+    <string name="describe_nothing">I could not recognize anything clearly. Move the phone a little and try again.</string>
+    <string name="describe_dark">The picture is very dark, so the description may be inaccurate.</string>
+    <string name="describe_scene">I can see: %1$s.</string>
+    <string name="describe_text">Visible text: %1$s</string>
+    <string name="camera_error">The camera could not start or capture.</string>
+
+    <string name="err_network">There is no internet connection.</string>
+    <string name="err_generic">Something went wrong. Please try again.</string>
+
+    <string name="item_fmt">%1$s %2$s, %3$s.</string>
+    <string name="item_unknown">An object</string>
+    <string name="hazard_fmt">Danger! %1$s %2$s, %3$s.</string>
+    <string name="walk_obstacle">An obstacle</string>
+    <string name="dir_left">on your left</string>
+    <string name="dir_ahead">ahead</string>
+    <string name="dir_right">on your right</string>
+    <string name="dist_very_close">very close</string>
+    <string name="dist_close">close</string>
+    <string name="dist_far">farther away</string>
+
+    <string name="walk_start">Walk mode is on. I will warn you about obstacles close ahead. I am only an aid and I can make mistakes, so keep using your cane or guide. Volume up tells you where you are. Volume down pauses.</string>
+    <string name="walk_paused">Paused.</string>
+    <string name="walk_resumed">Resumed.</string>
+    <string name="walk_clear">I do not see a large obstacle now.</string>
+    <string name="walk_stairs">Danger! There may be stairs ahead.</string>
+
+    <string name="search_searching">Searching for %1$s</string>
+    <string name="search_nothing">I could not find an answer. Try asking in different words.</string>
+    <string name="search_source">Source: Wikipedia.</string>
+
+    <string name="where_locating">Locating you, please wait.</string>
+    <string name="where_unknown">I could not determine your location. Make sure location is turned on.</string>
+    <string name="where_error">I could not get information about this place.</string>
+    <string name="where_street">You are on %1$s.</string>
+    <string name="where_nearby">Nearby: %1$s.</string>
+    <string name="need_location">I need location permission to tell you where you are.</string>
+    <string name="nav_starting">Starting walking directions to %1$s</string>
+    <string name="nav_failed">I could not open a maps app.</string>
+</resources>

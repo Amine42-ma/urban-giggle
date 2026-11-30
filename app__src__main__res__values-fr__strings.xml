@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Basira</string>
+    <string name="lang_prompt">Choisissez la langue. Pour le français, appuyez sur le bouton du bas. Pour l’arabe, appuyez sur le bouton du haut.</string>
+
+    <string name="btn_assistant">Assistant vocal</string>
+    <string name="btn_describe">Décris ce qui est devant moi</string>
+    <string name="btn_settings">Langue</string>
+    <string name="btn_capture">Capturer et décrire</string>
+    <string name="btn_repeat">Répéter</string>
+    <string name="btn_talk">Touchez et parlez</string>
+    <string name="btn_walk">Mode marche</string>
+    <string name="btn_pause">Pause</string>
+    <string name="btn_resume">Reprendre</string>
+    <string name="btn_where">Où suis-je</string>
+    <string name="main_welcome">Basira. Quatre boutons. Le premier ouvre l’assistant vocal. Le deuxième décrit ce qui est devant la caméra. Le troisième lance le mode marche. Le dernier change la langue.</string>
+
+    <string name="assistant_ready">Je vous écoute. Dites par exemple : ouvre WhatsApp, cherche Victor Hugo, où suis-je, ou emmène-moi à la gare.</string>
+    <string name="assistant_listening">J’écoute…</string>
+    <string name="assistant_tap">Touchez l’écran, puis parlez.</string>
+    <string name="assistant_help">Vous pouvez dire : ouvre, suivi du nom d’une application. Cherche, suivi de votre question. Où suis-je. Emmène-moi à, suivi d’un lieu. Mode marche. Décris, pour entendre ce qui est devant la caméra. Langue. Répète. Ou retour.</string>
+    <string name="assistant_not_understood">Désolé, je n’ai pas compris.</string>
+    <string name="assistant_not_heard">Je n’ai rien entendu.</string>
+    <string name="assistant_opening">J’ouvre %1$s</string>
+    <string name="assistant_not_found">Je n’ai pas trouvé d’application nommée %1$s.</string>
+    <string name="assistant_need_mic">J’ai besoin de l’autorisation du microphone pour vous écouter.</string>
+    <string name="assistant_unavailable">La reconnaissance vocale n’est pas disponible sur ce téléphone.</string>
+    <string name="assistant_back">Retour.</string>
+
+    <string name="describe_ready">Caméra prête. Pointez le téléphone vers l’avant, puis touchez le bouton de capture ou appuyez sur une touche de volume.</string>
+    <string name="describe_analyzing">Analyse en cours, veuillez patienter.</string>
+    <string name="describe_need_camera">J’ai besoin de l’autorisation de la caméra pour décrire ce qui est devant vous.</string>
+    <string name="describe_nothing">Je n’ai rien reconnu clairement. Bougez un peu le téléphone et réessayez.</string>
+    <string name="describe_dark">L’image est très sombre, la description peut être imprécise.</string>
+    <string name="describe_scene">Je vois : %1$s.</string>
+    <string name="describe_text">Texte visible : %1$s</string>
+    <string name="camera_error">La caméra n’a pas pu démarrer ou capturer.</string>
+
+    <string name="err_network">Pas de connexion internet.</string>
+    <string name="err_generic">Une erreur s’est produite. Réessayez.</string>
+
+    <string name="item_fmt">%1$s %2$s, %3$s.</string>
+    <string name="item_unknown">Un objet</string>
+    <string name="hazard_fmt">Danger ! %1$s %2$s, %3$s.</string>
+    <string name="walk_obstacle">Un obstacle</string>
+    <string name="dir_left">à votre gauche</string>
+    <string name="dir_ahead">devant vous</string>
+    <string name="dir_right">à votre droite</string>
+    <string name="dist_very_close">à très courte distance</string>
+    <string name="dist_close">à courte distance</string>
+    <string name="dist_far">plus loin</string>
+
+    <string name="walk_start">Le mode marche est activé. Je vous avertirai des obstacles proches devant vous. Je ne suis qu’une aide et je peux me tromper : continuez à utiliser votre canne ou votre guide. Volume haut : où vous êtes. Volume bas : pause.</string>
+    <string name="walk_paused">En pause.</string>
+    <string name="walk_resumed">Repris.</string>
+    <string name="walk_clear">Je ne vois pas de gros obstacle pour le moment.</string>
+    <string name="walk_stairs">Danger ! Il y a peut-être un escalier devant vous.</string>
+
+    <string name="search_searching">Recherche de %1$s</string>
+    <string name="search_nothing">Je n’ai pas trouvé de réponse. Essayez avec d’autres mots.</string>
+    <string name="search_source">Source : Wikipédia.</string>
+
+    <string name="where_locating">Localisation en cours, veuillez patienter.</string>
+    <string name="where_unknown">Je n’arrive pas à déterminer votre position. Vérifiez que la localisation est activée.</string>
+    <string name="where_error">Je n’ai pas pu obtenir d’informations sur cet endroit.</string>
+    <string name="where_street">Vous êtes ici : %1$s.</string>
+    <string name="where_nearby">À proximité : %1$s.</string>
+    <string name="need_location">J’ai besoin de l’autorisation de localisation pour vous dire où vous êtes.</string>
+    <string name="nav_starting">Lancement de l’itinéraire à pied vers %1$s</string>
+    <string name="nav_failed">Je n’ai pas pu ouvrir une application de cartes.</string>
+</resources>

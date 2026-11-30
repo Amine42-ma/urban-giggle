@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">بصيرة</string>
+    <string name="lang_prompt">اختر اللغة. للغة العربية اضغط الزر العلوي. وللغة الفرنسية اضغط الزر السفلي.</string>
+
+    <string name="btn_assistant">المساعد الصوتي</string>
+    <string name="btn_describe">صف لي ما أمامي</string>
+    <string name="btn_settings">اللغة</string>
+    <string name="btn_capture">التقط وصف</string>
+    <string name="btn_repeat">كرر</string>
+    <string name="btn_talk">اضغط وتحدث</string>
+    <string name="btn_walk">وضع المشي</string>
+    <string name="btn_pause">إيقاف مؤقت</string>
+    <string name="btn_resume">استئناف</string>
+    <string name="btn_where">أين أنا</string>
+    <string name="main_welcome">بصيرة. أربعة أزرار. الأول يفتح المساعد الصوتي، والثاني يصف لك ما أمام الكاميرا، والثالث وضع المشي، والأخير لتغيير اللغة.</string>
+
+    <string name="assistant_ready">تفضل، أنا أستمع. قل مثلاً: افتح واتساب، أو: ابحث عن ابن بطوطة، أو: أين أنا، أو: خذني إلى المحطة.</string>
+    <string name="assistant_listening">أستمع…</string>
+    <string name="assistant_tap">اضغط في أي مكان على الشاشة ثم تحدث.</string>
+    <string name="assistant_help">يمكنك أن تقول: افتح ثم اسم التطبيق. ابحث عن ثم سؤالك. أين أنا. خذني إلى ثم اسم المكان. وضع المشي. صف لتسمع وصف ما أمام الكاميرا. اللغة. كرر. أو رجوع.</string>
+    <string name="assistant_not_understood">عذراً، لم أفهم.</string>
+    <string name="assistant_not_heard">لم أسمع شيئاً.</string>
+    <string name="assistant_opening">جارٍ فتح %1$s</string>
+    <string name="assistant_not_found">لم أجد تطبيقاً باسم %1$s.</string>
+    <string name="assistant_need_mic">أحتاج إلى إذن الميكروفون كي أسمعك.</string>
+    <string name="assistant_unavailable">التعرف على الكلام غير متاح على هذا الهاتف.</string>
+    <string name="assistant_back">رجوع.</string>
+
+    <string name="describe_ready">الكاميرا جاهزة. وجّه الهاتف إلى الأمام ثم اضغط زر الالتقاط أو أي زر من أزرار الصوت.</string>
+    <string name="describe_analyzing">جارٍ التحليل، انتظر قليلاً.</string>
+    <string name="describe_need_camera">أحتاج إلى إذن الكاميرا لأصف لك ما أمامك.</string>
+    <string name="describe_nothing">لم أتعرف على شيء واضح. حرّك الهاتف قليلاً وحاول مرة أخرى.</string>
+    <string name="describe_dark">الصورة مظلمة جداً، وقد لا يكون الوصف دقيقاً.</string>
+    <string name="describe_scene">أرى: %1$s.</string>
+    <string name="describe_text">نص مكتوب ظاهر: %1$s</string>
+    <string name="camera_error">تعذر تشغيل الكاميرا أو الالتقاط.</string>
+
+    <string name="err_network">لا يوجد اتصال بالإنترنت.</string>
+    <string name="err_generic">حدث خطأ ما. حاول مرة أخرى.</string>
+
+    <string name="item_fmt">%1$s %2$s، %3$s.</string>
+    <string name="item_unknown">شيء</string>
+    <string name="hazard_fmt">خطر! %1$s %2$s، %3$s.</string>
+    <string name="walk_obstacle">عائق</string>
+    <string name="dir_left">على يسارك</string>
+    <string name="dir_ahead">أمامك</string>
+    <string name="dir_right">على يمينك</string>
+    <string name="dist_very_close">على مسافة قريبة جداً</string>
+    <string name="dist_close">على مسافة قريبة</string>
+    <string name="dist_far">على مسافة بعيدة نسبياً</string>
+
+    <string name="walk_start">وضع المشي يعمل. سأنبهك إلى العوائق القريبة أمامك. أنا مجرد مساعد وقد أخطئ، فاستمر في استخدام عصاك أو مرشدك. زر رفع الصوت يخبرك بمكانك، وزر خفض الصوت يوقف مؤقتاً.</string>
+    <string name="walk_paused">تم الإيقاف المؤقت.</string>
+    <string name="walk_resumed">تم الاستئناف.</string>
+    <string name="walk_clear">لا أرى عائقاً كبيراً الآن.</string>
+    <string name="walk_stairs">خطر! قد يكون هناك درج أمامك.</string>
+
+    <string name="search_searching">جارٍ البحث عن %1$s</string>
+    <string name="search_nothing">لم أجد جواباً. جرّب صياغة أخرى.</string>
+    <string name="search_source">المصدر: ويكيبيديا.</string>
+
+    <string name="where_locating">جارٍ تحديد موقعك، انتظر قليلاً.</string>
+    <string name="where_unknown">لم أستطع تحديد موقعك. تأكد من تشغيل الموقع.</string>
+    <string name="where_error">لم أستطع الحصول على معلومات عن هذا المكان.</string>
+    <string name="where_street">أنت الآن في %1$s.</string>
+    <string name="where_nearby">بالقرب منك: %1$s.</string>
+    <string name="need_location">أحتاج إلى إذن الموقع كي أخبرك بمكانك.</string>
+    <string name="nav_starting">جارٍ بدء الإرشاد مشياً إلى %1$s</string>
+    <string name="nav_failed">لم أستطع فتح تطبيق الخرائط.</string>
+</resources>
