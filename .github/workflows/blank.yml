@@ -13,13 +13,20 @@ jobs:
       - name: Rebuild the project (only BlockWorld files, nothing old)
         run: |
             OLD="$RUNNER_TEMP/oldapp"
+            UNZ="$RUNNER_TEMP/unz"
             [ -d app ] && mv app "$OLD" || mkdir -p "$OLD"
+            mkdir -p "$UNZ"
             mkdir -p app/src/main/java/com/blockworld/game app/src/main/assets
             missing=0
-            # find one file: the flat name in the repo root first, then a real folder copy with "blockworld" in its path
+            # if a zip was uploaded to the repo as-is, extract it (GitHub does not do it)
+            find . -path ./.git -prune -o -iname '*.zip' -type f -print | while read -r z; do
+              echo "Extracting $z"
+              unzip -o -q "$z" -d "$UNZ" || true
+            done
+            # find one file anywhere: repo (any folder), extracted zips, old app folder
             pick() {
               if [ -f "$1" ]; then echo "$1"; return; fi
-              find . "$OLD" -path ./.git -prune -o -path '*blockworld*' -name "$2" -type f -print -quit
+              find . "$UNZ" "$OLD" -path ./.git -prune -o \( -name "$1" -o \( -path '*blockworld*' -name "$2" \) \) -type f -print -quit
             }
             # 1) the 18 code files
             for n in Atlas.kt Blocks.kt Creatures.kt Frustum.kt GameRenderer.kt GameView.kt Hud.kt Lighting.kt MainActivity.kt Mesher.kt Particles.kt Player.kt SaveManager.kt Sfx.kt Shaders.kt Sky.kt Util.kt World.kt; do
@@ -30,9 +37,14 @@ jobs:
             src="$(pick app__src__main__assets__atlas.png atlas.png)"
             if [ -z "$src" ]; then echo "MISSING FILE: app__src__main__assets__atlas.png"; missing=1; else cp "$src" app/src/main/assets/atlas.png; fi
             src="$(pick app__basira.jks basira.jks)"
-            if [ -z "$src" ]; then src="$(find . "$OLD" -name basira.jks -type f -print -quit)"; fi
+            if [ -z "$src" ]; then src="$(find . "$UNZ" "$OLD" -name basira.jks -type f -print -quit)"; fi
             if [ -z "$src" ]; then echo "MISSING FILE: app__basira.jks"; missing=1; else cp "$src" app/basira.jks; fi
-            if [ "$missing" = 1 ]; then echo "Upload the missing files listed above to the repo, then run again."; exit 1; fi
+            if [ "$missing" = 1 ]; then
+              echo "Files found in the repo (for debugging):"
+              find . -path ./.git -prune -o -type f -print | head -100
+              echo "Upload the missing files listed above to the repo, then run again."
+              exit 1
+            fi
             # 3) everything else is written here so no old copy can interfere
             mkdir -p $(dirname app/build.gradle.kts)
             cat > app/build.gradle.kts <<'EOF'
