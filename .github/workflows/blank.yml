@@ -10,19 +10,19 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Rebuild the project folders (old leftovers are deleted)
+      - name: Rebuild the project (only BlockWorld files, nothing old)
         run: |
             set -e
             rm -rf app
-            mkdir -p app/src/main
-            # only BlockWorld files are moved: app__src__main__X -> app/src/main/X
-            for f in $(find . -maxdepth 1 -type f \( -name 'app__src__main__java__com__blockworld__game__*' -o -name 'app__src__main__res__*' -o -name 'app__src__main__assets__*' -o -name 'app__src__main__AndroidManifest.xml' -o -name 'app__basira.jks' \)); do
-              f="${f#./}"
-              d="$(echo "$f" | sed 's#__#/#g')"
-              mkdir -p "$(dirname "$d")"
-              cp "$f" "$d"
+            mkdir -p app/src/main/java/com/blockworld/game app/src/main/assets
+            # 1) code, atlas and key: copied by exact name from the flat files
+            for f in app__src__main__java__com__blockworld__game__Atlas.kt app__src__main__java__com__blockworld__game__Blocks.kt app__src__main__java__com__blockworld__game__Creatures.kt app__src__main__java__com__blockworld__game__Frustum.kt app__src__main__java__com__blockworld__game__GameRenderer.kt app__src__main__java__com__blockworld__game__GameView.kt app__src__main__java__com__blockworld__game__Hud.kt app__src__main__java__com__blockworld__game__Lighting.kt app__src__main__java__com__blockworld__game__MainActivity.kt app__src__main__java__com__blockworld__game__Mesher.kt app__src__main__java__com__blockworld__game__Particles.kt app__src__main__java__com__blockworld__game__Player.kt app__src__main__java__com__blockworld__game__SaveManager.kt app__src__main__java__com__blockworld__game__Sfx.kt app__src__main__java__com__blockworld__game__Shaders.kt app__src__main__java__com__blockworld__game__Sky.kt app__src__main__java__com__blockworld__game__Util.kt app__src__main__java__com__blockworld__game__World.kt; do
+              cp "$f" "app/src/main/java/com/blockworld/game/${f#app__src__main__java__com__blockworld__game__}"
             done
-            # the four Gradle files are written here so no old copy can interfere
+            cp app__src__main__assets__atlas.png app/src/main/assets/atlas.png
+            cp app__basira.jks app/basira.jks
+            # 2) everything else is written here so no old copy can interfere
+            mkdir -p $(dirname app/build.gradle.kts)
             cat > app/build.gradle.kts <<'EOF'
             plugins {
                 id("com.android.application")
@@ -74,12 +74,14 @@ jobs:
                 }
             }
             EOF
+            mkdir -p $(dirname build.gradle.kts)
             cat > build.gradle.kts <<'EOF'
             plugins {
                 id("com.android.application") version "8.5.2" apply false
                 id("org.jetbrains.kotlin.android") version "1.9.24" apply false
             }
             EOF
+            mkdir -p $(dirname settings.gradle.kts)
             cat > settings.gradle.kts <<'EOF'
             pluginManagement {
                 repositories {
@@ -98,11 +100,114 @@ jobs:
             rootProject.name = "BlockWorld"
             include(":app")
             EOF
+            mkdir -p $(dirname gradle.properties)
             cat > gradle.properties <<'EOF'
             org.gradle.jvmargs=-Xmx2g -Dfile.encoding=UTF-8
             android.useAndroidX=true
             android.nonTransitiveRClass=true
             kotlin.code.style=official
+            EOF
+            mkdir -p $(dirname app/src/main/AndroidManifest.xml)
+            cat > app/src/main/AndroidManifest.xml <<'EOF'
+            <?xml version="1.0" encoding="utf-8"?>
+            <manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+                <uses-feature android:glEsVersion="0x00020000" android:required="true" />
+
+                <application
+                    android:allowBackup="false"
+                    android:icon="@mipmap/ic_launcher"
+                    android:roundIcon="@mipmap/ic_launcher"
+                    android:label="@string/app_name"
+                    android:hardwareAccelerated="true"
+                    android:largeHeap="true"
+                    android:isGame="true"
+                    android:theme="@style/AppTheme">
+
+                    <activity
+                        android:name=".MainActivity"
+                        android:exported="true"
+                        android:screenOrientation="sensorLandscape"
+                        android:configChanges="orientation|screenSize|keyboardHidden|screenLayout|smallestScreenSize">
+                        <intent-filter>
+                            <action android:name="android.intent.action.MAIN" />
+                            <category android:name="android.intent.category.LAUNCHER" />
+                        </intent-filter>
+                    </activity>
+                </application>
+            </manifest>
+            EOF
+            mkdir -p $(dirname app/src/main/res/values/themes.xml)
+            cat > app/src/main/res/values/themes.xml <<'EOF'
+            <?xml version="1.0" encoding="utf-8"?>
+            <resources>
+                <style name="AppTheme" parent="android:Theme.Material.NoActionBar">
+                    <item name="android:windowFullscreen">true</item>
+                    <item name="android:windowBackground">@color/black</item>
+                    <item name="android:statusBarColor">@color/black</item>
+                    <item name="android:navigationBarColor">@color/black</item>
+                </style>
+            </resources>
+            EOF
+            mkdir -p $(dirname app/src/main/res/values/colors.xml)
+            cat > app/src/main/res/values/colors.xml <<'EOF'
+            <?xml version="1.0" encoding="utf-8"?>
+            <resources>
+                <color name="black">#FF000000</color>
+                <color name="white">#FFFFFFFF</color>
+                <color name="yellow">#FFFFD600</color>
+                <color name="gray">#FF444444</color>
+                <color name="icon_bg">#FF4DA3E3</color>
+            </resources>
+            EOF
+            mkdir -p $(dirname app/src/main/res/values/strings.xml)
+            cat > app/src/main/res/values/strings.xml <<'EOF'
+            <?xml version="1.0" encoding="utf-8"?>
+            <resources>
+                <string name="app_name">BlockWorld</string>
+            </resources>
+            EOF
+            mkdir -p $(dirname app/src/main/res/drawable/ic_launcher_foreground.xml)
+            cat > app/src/main/res/drawable/ic_launcher_foreground.xml <<'EOF'
+            <?xml version="1.0" encoding="utf-8"?>
+            <vector xmlns:android="http://schemas.android.com/apk/res/android"
+                android:width="108dp"
+                android:height="108dp"
+                android:viewportWidth="108"
+                android:viewportHeight="108">
+                <!-- left face (dirt) -->
+                <path
+                    android:fillColor="#8A6240"
+                    android:pathData="M26,42L54,56L54,88L26,74Z" />
+                <!-- right face (darker dirt) -->
+                <path
+                    android:fillColor="#6A4A30"
+                    android:pathData="M54,56L82,42L82,74L54,88Z" />
+                <!-- top face (grass) -->
+                <path
+                    android:fillColor="#6DB63A"
+                    android:pathData="M54,28L82,42L54,56L26,42Z" />
+                <!-- grass fringe on the left face -->
+                <path
+                    android:fillColor="#58A02E"
+                    android:pathData="M26,42L54,56L54,63L50,60L46,64L42,59L38,63L34,58L30,60L26,56Z" />
+                <!-- grass fringe on the right face -->
+                <path
+                    android:fillColor="#448A24"
+                    android:pathData="M54,56L82,42L82,56L78,60L74,56L70,61L66,57L62,62L58,59L54,63Z" />
+                <!-- light edge on top -->
+                <path
+                    android:fillColor="#A3DB6A"
+                    android:pathData="M54,28L82,42L80.5,42.8L54,30Z" />
+            </vector>
+            EOF
+            mkdir -p $(dirname app/src/main/res/mipmap-anydpi-v26/ic_launcher.xml)
+            cat > app/src/main/res/mipmap-anydpi-v26/ic_launcher.xml <<'EOF'
+            <?xml version="1.0" encoding="utf-8"?>
+            <adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
+                <background android:drawable="@color/icon_bg" />
+                <foreground android:drawable="@drawable/ic_launcher_foreground" />
+            </adaptive-icon>
             EOF
             echo "--- project files ---"
             find app -type f | sort
